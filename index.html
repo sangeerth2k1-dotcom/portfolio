@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sangeerth Portfolio — Sangeerth P K | Video Editor &amp; AI Creator</title>
+  <meta name="application-name" content="Sangeerth Portfolio" />
+  <meta name="apple-mobile-web-app-title" content="Sangeerth Portfolio" />
+  <meta name="description" content="Official portfolio of Sangeerth P K — Video Editor, AI Video Creator &amp; Social Media Specialist in Dubai, UAE." />
+  <meta name="theme-color" content="#050304" />
+  <meta property="og:site_name" content="Sangeerth Portfolio" />
+  <meta property="og:title" content="Sangeerth Portfolio — Sangeerth P K" />
+  <meta property="og:description" content="Video Editor, AI Creator &amp; Social Media Specialist in Dubai, UAE. View Reels, AI Ads &amp; Real Estate Posters." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050304'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23e11330' stroke-width='3'/%3E%3Ctext x='32' y='45' font-family='Impact,Arial,sans-serif' font-size='38' text-anchor='middle' fill='%23ff3d58'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #050304;
+      --bg-card: rgba(22, 8, 11, 0.78);
+      --crimson-bright: #ff2e4c;
+      --crimson-mid: #c80e28;
+      --crimson-deep: #4e030f;
+      --border-subtle: rgba(255, 46, 76, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.intro-locked {
+      overflow: hidden;
+    }
+
+    .font-display {
+      font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    /* Shiny Metallic Dark-Red Gradient Typography */
+    .crimson-text {
+      background: linear-gradient(180deg, #ff6b7f 0%, #e11330 34%, #9e061c 70%, #3d020b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 18px 38px rgba(180, 10, 34, 0.35));
+    }
+
+    .crimson-text-solid {
+      background: linear-gradient(180deg, #ff5970 0%, #d40f2b 55%, #820516 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-glow {
+      position: relative;
+    }
+    .section-glow::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: min(860px, 95vw);
+      height: min(860px, 95vw);
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(205, 16, 44, 0.17) 0%, rgba(72, 4, 15, 0.22) 42%, rgba(5, 3, 4, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== FULL-BLACK RED GLOW BALL & KINETIC ROLE INTRO ===== */
+    #introOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+    }
+
+    #introOverlay.intro-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Glowing Red Ball */
+    .glow-ball {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #ff9aa7 0%, #ff1e3c 35%, #a8051c 72%, #3a0009 100%);
+      box-shadow:
+        0 0 28px rgba(255, 30, 60, 0.95),
+        0 0 75px rgba(225, 16, 45, 0.72),
+        0 0 140px rgba(180, 8, 30, 0.45),
+        inset 6px 6px 14px rgba(255, 200, 210, 0.55);
+      transform: translateY(-60vh) scale(0.75);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .glow-ball.phase-drop {
+      animation: redBallDrop 0.95s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    .glow-ball.phase-flash {
+      opacity: 0;
+      transform: translateY(0) scale(3.4);
+      filter: blur(18px);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, filter 0.5s ease;
+    }
+
+    @keyframes redBallDrop {
+      0%   { transform: translateY(-58vh) scale(0.72); opacity: 0; }
+      15%  { opacity: 1; }
+      54%  { transform: translateY(16px) scale(1.12, 0.88); opacity: 1; }
+      72%  { transform: translateY(-30px) scale(0.95, 1.07); opacity: 1; }
+      86%  { transform: translateY(6px) scale(1.04, 0.96); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    /* Shockwave ring when ball lands */
+    .ball-ripple {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 42, 70, 0.85);
+      box-shadow: 0 0 28px rgba(255, 30, 60, 0.6);
+      opacity: 0;
+      transform: scale(0.8);
+      pointer-events: none;
+    }
+
+    .ball-ripple.pulse {
+      animation: rippleOut 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes rippleOut {
+      0%   { opacity: 0.9; transform: scale(0.9); }
+      100% { opacity: 0; transform: scale(6.5); }
+    }
+
+    /* Stage 2: HI, WELCOME TO SANGEERTH PORTFOLIO (Red Motion Text on Pure Black) */
+    .intro-welcome-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 24px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(24px) scale(0.94);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro-welcome-wrap.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .intro-welcome-wrap.hide {
+      opacity: 0;
+      transform: translateY(-22px) scale(1.04);
+      transition: opacity 0.45s ease, transform 0.5s ease;
+    }
+
+    .intro-red-glow-text {
+      background: linear-gradient(180deg, #ff7084 0%, #ef1533 48%, #8f0418 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 24px rgba(255, 30, 60, 0.45));
+    }
+
+    .intro-laser {
+      height: 2px;
+      width: 0;
+      margin: 14px auto;
+      background: linear-gradient(90deg, transparent 0%, #ff2a48 50%, transparent 100%);
+      box-shadow: 0 0 18px rgba(255, 30, 60, 0.9);
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    }
+
+    .intro-welcome-wrap.show .intro-laser {
+      width: min(340px, 72vw);
+    }
+
+    /* Stage 3: Kinetic One-by-One Role Sequence */
+    .intro-role-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+
+    .intro-role-text {
+      font-size: clamp(2.2rem, 7.6vw, 5.8rem);
+      line-height: 1.02;
+      opacity: 0;
+      transform: translateY(34px) scale(0.92);
+      filter: blur(6px);
+      transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease;
+    }
+
+    .intro-role-text.in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .intro-role-text.out {
+      opacity: 0;
+      transform: translateY(-28px) scale(1.06);
+      filter: blur(5px);
+      transition: opacity 0.25s ease, transform 0.28s ease, filter 0.25s ease;
+    }
+
+    .intro-role-counter {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(255, 110, 130, 0.78);
+      margin-bottom: 12px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .intro-role-counter.show {
+      opacity: 1;
+    }
+
+    /* Slow, Cinematic Hero Choreography (Portrait pops up slowly -> PORTFOLIO -> Details slowly) */
+    .hero-portrait-anim {
+      opacity: 0;
+      transform: translateY(90px) scale(0.78);
+      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.34, 1.24, 0.64, 1);
+    }
+    .hero-portrait-anim.popped {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .hero-word-anim {
+      opacity: 0;
+      transform: scaleY(1.24) scale(0.92);
+      transition: opacity 1.1s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-word-anim.shown {
+      opacity: 1;
+      transform: scaleY(1.24) scale(1);
+    }
+
+    .hero-detail-anim {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-detail-anim.shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Giant Hero Display Typography */
+    .hero-portfolio-word {
+      font-size: clamp(4.8rem, 19.5vw, 17.5rem);
+      line-height: 0.84;
+      transform-origin: center center;
+      user-select: none;
+    }
+
+    .section-title-word {
+      font-size: clamp(3.4rem, 10.5vw, 8.2rem);
+      line-height: 0.88;
+      transform: scaleY(1.16);
+      transform-origin: center center;
+    }
+
+    .hero-portrait-wrap {
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero-portrait-img {
+      filter: contrast(1.06) brightness(0.99);
+      -webkit-mask-image: linear-gradient(to bottom, #000000 72%, rgba(0,0,0,0.85) 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000000 72%, rgba(0,0,0,0.85) 84%, transparent 100%);
+    }
+
+    /* 3D Coverflow Carousel */
+    .coverflow-stage {
+      perspective: 1400px;
+      position: relative;
+      height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+    }
+
+    @media (min-width: 768px) {
+      .coverflow-stage {
+        height: 540px;
+      }
+    }
+
+    .coverflow-card {
+      position: absolute;
+      width: 260px;
+      aspect-ratio: 4 / 5;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+      cursor: pointer;
+      background: #120608;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      will-change: transform, opacity;
+    }
+
+    @media (min-width: 768px) {
+      .coverflow-card {
+        width: 320px;
+      }
+    }
+
+    .coverflow-card.is-active {
+      border-color: rgba(255, 46, 76, 0.72);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.88), 0 0 42px rgba(225, 19, 48, 0.32);
+    }
+
+    .coverflow-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Compact High-Sharpness Reel Video Cards */
+    .reel-card {
+      position: relative;
+      width: 100%;
+      max-width: 196px;
+      margin-left: auto;
+      margin-right: auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #110508;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    /* Compact High-Sharpness 16:9 Commercial Video Cards */
+    .commercial-card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #110508;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+    .commercial-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 46, 76, 0.68);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.8), 0 0 26px rgba(225, 19, 48, 0.25);
+    }
+    .commercial-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reel-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 46, 76, 0.72);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.82), 0 0 24px rgba(225, 19, 48, 0.28);
+    }
+
+    .reel-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Shiny Dark-Red Glass Panels */
+    .glass-panel {
+      background: linear-gradient(155deg, rgba(44, 10, 17, 0.62) 0%, rgba(12, 4, 6, 0.88) 100%);
+      border: 1px solid rgba(255, 46, 76, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 140, 158, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .shiny-red-btn {
+      background: linear-gradient(180deg, #ff3d58 0%, #c90d28 60%, #8f0519 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 180, 192, 0.55), 0 10px 28px rgba(205, 14, 42, 0.38);
+    }
+    .shiny-red-btn:hover {
+      background: linear-gradient(180deg, #ff566e 0%, #de1330 60%, #a3071d 100%);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ready To Shiny Crimson Circle */
+    .ready-circle {
+      position: absolute;
+      width: clamp(120px, 18vw, 210px);
+      height: clamp(120px, 18vw, 210px);
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 28%, #ff6b80 0%, #d40f2b 50%, #5c0310 100%);
+      box-shadow:
+        inset 6px 6px 18px rgba(255, 185, 198, 0.4),
+        0 0 68px rgba(225, 19, 48, 0.48);
+      z-index: 1;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="selection:bg-red-600 selection:text-white intro-locked">
+
+  <!-- FULL-BLACK RED GLOW BALL + KINETIC ROLES INTRO OVERLAY -->
+  <div id="introOverlay" aria-label="Welcome motion intro">
+    <div class="absolute top-5 left-5 sm:top-6 sm:left-8 z-20 flex items-center gap-2.5 pointer-events-none">
+      <span class="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_12px_#ff2e4c]"></span>
+      <span class="font-display text-lg sm:text-xl tracking-wider text-white">SANGEERTH <span class="text-red-400">PORTFOLIO</span></span>
+    </div>
+    <!-- Red Glowing Ball & Impact Ripple -->
+    <div id="glowBall" class="glow-ball"></div>
+    <div id="ballRipple" class="ball-ripple"></div>
+
+    <!-- Stage 2: Welcome Text in Glowing Red on Pure Black -->
+    <div id="introWelcomeWrap" class="intro-welcome-wrap">
+      <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.42em] text-red-400/90 mb-2">Hi, Welcome To</p>
+      <div class="font-display intro-red-glow-text text-5xl sm:text-7xl md:text-8xl leading-none">
+        SANGEERTH
+      </div>
+      <div class="intro-laser"></div>
+      <div class="font-display text-2xl sm:text-4xl tracking-[0.34em] text-red-500">
+        PORTFOLIO
+      </div>
+    </div>
+
+    <!-- Stage 3: One-by-One Roles Sequence -->
+    <div id="introRoleStage" class="intro-role-stage">
+      <div id="introRoleCounter" class="intro-role-counter">01 / 06</div>
+      <div id="introRoleText" class="font-display intro-red-glow-text intro-role-text"></div>
+    </div>
+
+    <button type="button" id="skipIntroBtn"
+            class="absolute bottom-7 right-7 z-20 px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-widest text-zinc-400 hover:text-white bg-white/5 border border-red-500/30 transition-colors">
+      Skip Intro →
+    </button>
+  </div>
+
+  <!-- Minimal Floating Navbar -->
+  <header class="fixed top-0 inset-x-0 z-40 transition-colors duration-300 hero-detail-anim" id="mainHeader">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="font-display text-xl sm:text-2xl tracking-wide text-white hover:text-red-400 transition-colors">
+        SANGEERTH
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium tracking-widest uppercase text-zinc-400">
+        <a href="#designs" class="hover:text-red-400 transition-colors">Designs</a>
+        <a href="#about" class="hover:text-red-400 transition-colors">Creator</a>
+        <a href="#reels" class="hover:text-red-400 transition-colors">Reels</a>
+        <a href="#skills" class="hover:text-red-400 transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-red-400 transition-colors">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="replayIntroBtn" title="Replay intro animation"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-zinc-300 bg-white/5 border border-white/10 hover:border-red-500/60 hover:text-red-300 transition-all">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-red-400"></i>
+          <span class="hidden sm:inline">Replay Intro</span>
+        </button>
+        <a href="https://drive.google.com/file/d/1IMhZy8H7fl20pHq7s4p3oU2VPMgEkoV_/view?usp=drivesdk"
+           target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-red-200 bg-red-950/70 border border-red-500/40 hover:bg-red-600 hover:text-white transition-all">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Download CV</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="section-glow relative min-h-[92vh] sm:min-h-screen flex flex-col justify-end pt-20 pb-8 sm:pb-12 overflow-hidden">
+    <!-- Giant Edge-to-Edge Shiny Crimson PORTFOLIO Typography -->
+    <div class="absolute inset-x-0 top-[16%] sm:top-[14%] md:top-[13%] flex justify-center pointer-events-none z-[2] px-2">
+      <h1 id="heroPortfolioWord" class="font-display crimson-text hero-portfolio-word hero-word-anim text-center whitespace-nowrap">
+        PORTFOLIO
+      </h1>
+    </div>
+
+    <!-- Centered Portrait Cutout (Pops Up First!) -->
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 flex flex-col items-center">
+      <div id="heroPortraitWrap" class="hero-portrait-wrap hero-portrait-anim w-[74vw] max-w-[320px] sm:max-w-[380px] md:max-w-[420px] mt-4 sm:mt-6 md:mt-8">
+        <img src="assets/hero.png" alt="Sangeerth P K Portrait" class="hero-portrait-img w-full h-auto block mx-auto select-none" />
+      </div>
+
+      <!-- Bottom Corner Info Row (Appears Slowly After Portrait) -->
+      <div class="hero-detail-anim w-full -mt-14 sm:-mt-28 md:-mt-32 relative z-20 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-5 pt-2">
+        <div>
+          <p class="text-sm sm:text-base text-zinc-200 font-medium tracking-wide mb-0.5">Hello, I'm</p>
+          <div class="font-display crimson-text-solid text-4xl sm:text-5xl md:text-6xl leading-none">
+            SANGEERTH P K
+          </div>
+          <div class="inline-flex items-center gap-1.5 mt-2 text-xs text-zinc-400">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-red-500"></i>
+            <span>Dubai, United Arab Emirates</span>
+          </div>
+        </div>
+
+        <div class="sm:text-right">
+          <div class="font-display crimson-text-solid text-2xl sm:text-3xl md:text-4xl leading-none mb-2">
+            VIDEO EDITOR &amp; AI CREATOR
+          </div>
+          <div class="flex flex-wrap sm:justify-end gap-x-4 gap-y-1 text-xs sm:text-sm text-zinc-200 font-medium">
+            <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>Video Editing</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>AI Videos &amp; Ads</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>Content &amp; Social</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>Apps &amp; Websites</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS & IMPACT STRIP (CV-Grounded) -->
+  <section class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 reveal">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+      <div class="glass-panel rounded-2xl p-4 sm:p-5">
+        <div class="font-display crimson-text-solid text-3xl sm:text-4xl leading-none mb-1">5TH PLACE</div>
+        <div class="text-xs sm:text-sm font-semibold text-white">Emaar Video Competition</div>
+        <div class="text-[11px] text-zinc-400 mt-0.5">Official Certificate from Emaar</div>
+      </div>
+      <div class="glass-panel rounded-2xl p-4 sm:p-5">
+        <div class="font-display crimson-text-solid text-3xl sm:text-4xl leading-none mb-1">1,000,000+</div>
+        <div class="text-xs sm:text-sm font-semibold text-white">Viral Reel Views</div>
+        <div class="text-[11px] text-zinc-400 mt-0.5">120K+ organic likes, zero paid ads</div>
+      </div>
+      <div class="glass-panel rounded-2xl p-4 sm:p-5">
+        <div class="font-display crimson-text-solid text-3xl sm:text-4xl leading-none mb-1">250+</div>
+        <div class="text-xs sm:text-sm font-semibold text-white">100K+ View Videos</div>
+        <div class="text-[11px] text-zinc-400 mt-0.5">High-retention short-form Reels</div>
+      </div>
+      <div class="glass-panel rounded-2xl p-4 sm:p-5">
+        <div class="font-display crimson-text-solid text-3xl sm:text-4xl leading-none mb-1">12K+</div>
+        <div class="text-xs sm:text-sm font-semibold text-white">Creator Following</div>
+        <div class="text-[11px] text-zinc-400 mt-0.5">Growing @aftercreationn</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: DESIGNS & AI ADS (3D Coverflow Carousel) -->
+  <section id="designs" class="section-glow relative py-16 sm:py-24 overflow-hidden reveal">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="text-center mb-8 sm:mb-10">
+        <h2 class="font-display crimson-text section-title-word mb-4">DESIGNS</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto">
+          Dubai real estate campaigns, luxury interior posters, and studio-grade AI product ads. Click any poster to view full-screen.
+        </p>
+
+        <!-- Category Filter Tabs -->
+        <div class="inline-flex items-center gap-2 mt-6 p-1 rounded-full bg-zinc-950/90 border border-red-500/25 overflow-x-auto max-w-full no-scrollbar" id="designFilterBar">
+          <button type="button" data-filter="all" class="design-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all shiny-red-btn text-white">
+            All Creative (7)
+          </button>
+          <button type="button" data-filter="realestate" class="design-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-zinc-300 hover:text-white">
+            Real Estate Concepts (2)
+          </button>
+          <button type="button" data-filter="ai-ads" class="design-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-zinc-300 hover:text-white">
+            Brand &amp; Social Ads (5)
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D Coverflow Stage -->
+      <div class="coverflow-stage" id="coverflowStage"></div>
+
+      <!-- Active Caption + Controls -->
+      <div class="flex flex-col items-center gap-4 mt-4">
+        <div class="text-center">
+          <span id="activeDesignBadge" class="inline-block text-[10px] uppercase tracking-widest font-semibold px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-300 border border-red-500/30 mb-1.5">
+            Real Estate Campaign
+          </span>
+          <h3 id="activeDesignTitle" class="text-lg sm:text-xl font-bold text-white">Palm Reserve — Waterfront Villas</h3>
+          <p id="activeDesignSub" class="text-xs text-zinc-400 mt-0.5">20% Down Payment • 60/40 Payment Plan • Dubai</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" id="prevDesignBtn" aria-label="Previous design"
+                  class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-white hover:border-red-500 hover:text-red-300 transition-all">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button type="button" id="toggleAutoBtn"
+                  class="px-4 h-10 rounded-full glass-panel inline-flex items-center gap-2 text-xs font-semibold text-red-300 hover:border-red-500 transition-all">
+            <i data-lucide="pause" class="w-3.5 h-3.5" id="autoIcon"></i>
+            <span id="autoLabel">Auto-Spin On</span>
+          </button>
+          <button type="button" id="openActiveLightboxBtn"
+                  class="px-4 h-10 rounded-full shiny-red-btn text-white inline-flex items-center gap-1.5 text-xs font-bold transition-all">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            <span>View Full</span>
+          </button>
+          <button type="button" id="nextDesignBtn" aria-label="Next design"
+                  class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-white hover:border-red-500 hover:text-red-300 transition-all">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Dot Indicators -->
+        <div id="coverflowDots" class="flex items-center gap-1.5 mt-1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: REELS EDITS (Crisp Balanced Compact-Medium 3x2 Autoplaying Grid) -->
+  <!-- STANDALONE MIDDLE SECTION: THE CREATOR SPOTLIGHT -->
+  <section id="about" class="section-glow relative py-16 sm:py-24 reveal">
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-8">
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center border border-red-500/25 shadow-2xl">
+        <div class="md:col-span-5 flex justify-center">
+          <div id="creatorSpotlightCard" class="relative w-full max-w-[320px] rounded-2xl overflow-hidden border border-red-500/40 shadow-[0_20px_50px_rgba(0,0,0,0.85)] cursor-pointer group">
+            <img src="assets/creator_spotlight.jpg" alt="Sangeerth P K — Creative Director &amp; AI Creator" class="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-500" />
+            <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/70 border border-red-500/40 text-[10px] font-semibold uppercase tracking-wider text-red-300 backdrop-blur-md">
+              Tap to Expand
+            </div>
+          </div>
+        </div>
+        <div class="md:col-span-7 text-left">
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.26em] text-red-400 mb-2">Behind The Edits</span>
+          <h2 class="font-display crimson-text-solid text-4xl sm:text-5xl md:text-6xl leading-none mb-4">MEET SANGEERTH</h2>
+          <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-5">
+            Based in Dubai, I blend cinematic video editing, high-concept commercial graphic design, and end-to-end generative AI production (<span class="text-white font-medium">Higgsfield AI</span> &amp; <span class="text-white font-medium">Google Flow</span>) to build scroll-stopping visuals that turn views into real client inquiries.
+          </p>
+          <div class="grid grid-cols-2 gap-3 mb-6">
+            <div class="rounded-xl bg-black/45 border border-white/10 p-3.5">
+              <div class="text-xs font-semibold text-red-400 uppercase tracking-wider">Current Focus</div>
+              <div class="text-sm font-bold text-white mt-0.5">Real Estate, AI Ads &amp; Reels</div>
+            </div>
+            <div class="rounded-xl bg-black/45 border border-white/10 p-3.5">
+              <div class="text-xs font-semibold text-red-400 uppercase tracking-wider">Recognition</div>
+              <div class="text-sm font-bold text-white mt-0.5">Emaar Award — 5th Place</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://wa.me/971505850736" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full shiny-red-btn text-white font-bold text-xs sm:text-sm transition-all">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Work With Me</span>
+            </a>
+            <a href="#reels"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/5 border border-white/15 text-zinc-200 hover:border-red-500 hover:text-white text-xs sm:text-sm font-medium transition-all">
+              <span>Watch My Reels ↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reels" class="section-glow relative py-16 sm:py-24 reveal">
+    <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-8">
+      <div class="text-center mb-10 sm:mb-12">
+        <h2 class="font-display crimson-text section-title-word mb-4">REELS EDITS</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto">
+          High-retention vertical edits, AI 3D interior animations, and Dubai real estate promos. Sized compact for crisp quality on every screen—tap any card for sound.
+        </p>
+      </div>
+
+      <div id="reelsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5 justify-items-center"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3B: COMMERCIAL & AI ADS (Compact Sharp 16:9 Showcase) -->
+  <section id="commercials" class="section-glow relative py-12 sm:py-20 reveal">
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-8">
+      <div class="text-center mb-10 sm:mb-12">
+        <h2 class="font-display crimson-text section-title-word mb-4">COMMERCIAL EDITING</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto">
+          Widescreen AI brand commercials and product films—compact framed for crystal-clear playback. Tap to play with full audio.
+        </p>
+      </div>
+
+      <div id="commercialsGrid" class="flex flex-wrap items-center justify-center gap-6"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SKILLS, TOOLS & EXPERIENCE (CV-Grounded) -->
+  <section id="skills" class="section-glow relative py-16 sm:py-24 reveal">
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8">
+      <div class="text-center mb-10 sm:mb-14">
+        <h2 class="font-display crimson-text section-title-word mb-4">SKILLS &amp; WORK</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto">
+          End-to-end production workflow combining generative AI tools, cinema-grade editing, websites/apps, and Dubai real estate marketing.
+        </p>
+      </div>
+
+      <!-- Tools Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        <div class="glass-panel rounded-2xl p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/35 flex items-center justify-center text-red-400">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-display text-xl tracking-wide text-white">AI VIDEO &amp; GEN-AI</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">Higgsfield AI</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">Google Flow</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">Image-to-Video</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">AI Commercial Ads</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">AI Character Consistency</span>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/35 flex items-center justify-center text-red-400">
+              <i data-lucide="film" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-display text-xl tracking-wide text-white">VIDEO EDITING</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">Adobe Premiere Pro</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">After Effects</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">CapCut</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">Color Grading</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">Motion Graphics</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">Sound Design</span>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/35 flex items-center justify-center text-red-400">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-display text-xl tracking-wide text-white">DESIGN, WEB &amp; GROWTH</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">Adobe Photoshop</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">Adobe Illustrator</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">Apps &amp; Websites</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">Scriptwriting &amp; Hooks</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-zinc-200">Social Media Strategy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience Timeline -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-red-500">
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-red-400">Jun 2026 – Present • Dubai</span>
+          <h3 class="text-base font-bold text-white mt-1.5">NHD Realestate &amp; NHD Interiors</h3>
+          <p class="text-xs text-red-200/80 font-medium mt-0.5">Videographer, Video Editor &amp; Social Media Manager</p>
+          <p class="text-xs text-zinc-400 leading-relaxed mt-3">
+            Directing luxury property walkthroughs, cinematic Reels, generative AI campaigns, and social media growth—awarded 5th Place in the Emaar Video Competition.
+          </p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6">
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-red-400">Oct 2025 – Present • Remote</span>
+          <h3 class="text-base font-bold text-white mt-1.5">Freelance on Upwork</h3>
+          <p class="text-xs text-red-200/80 font-medium mt-0.5">Video Editor &amp; AI Video Creator</p>
+          <p class="text-xs text-zinc-400 leading-relaxed mt-3">
+            Delivering high-impact social edits, pacing optimization, and end-to-end generative AI video ads using Higgsfield AI, Google Flow, and Adobe Creative Suite.
+          </p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6">
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-red-400">Feb 2025 – May 2026 • Abu Dhabi</span>
+          <h3 class="text-base font-bold text-white mt-1.5">Gulf Can Industries</h3>
+          <p class="text-xs text-red-200/80 font-medium mt-0.5">Graphic Designer &amp; Content Creator</p>
+          <p class="text-xs text-zinc-400 leading-relaxed mt-3">
+            Led corporate video production, milestone event coverage, commercial packaging designs, and print-ready visual branding for industrial manufacturing.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: CLOSING CTA ("READY TO") -->
+  <section id="contact" class="section-glow relative pt-16 sm:pt-24 pb-16 overflow-hidden reveal">
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8">
+      <div class="relative flex flex-col items-center">
+        <!-- Split Giant READY / TO behind Portrait -->
+        <div class="w-full flex items-center justify-between pointer-events-none select-none z-[2] mb-[-4rem] sm:mb-[-9rem] md:mb-[-12rem]">
+          <span class="font-display crimson-text text-[20vw] sm:text-[14vw] lg:text-[11.5rem] leading-none">READY</span>
+          <span class="font-display crimson-text text-[20vw] sm:text-[14vw] lg:text-[11.5rem] leading-none">TO</span>
+        </div>
+
+        <!-- Portrait + Signature Shiny Crimson Orb Behind Shoulder -->
+        <div class="relative flex items-center justify-center w-[66vw] max-w-[300px] sm:max-w-[360px] mt-4">
+          <div class="ready-circle top-[14%] right-[4%]"></div>
+          <img src="assets/hero.png" alt="Sangeerth P K" class="hero-portrait-img relative z-10 w-full h-auto block select-none" />
+        </div>
+
+        <!-- Upgrade Your Brand + Contact Actions -->
+        <div class="relative z-20 text-center -mt-6 sm:-mt-10 max-w-3xl mx-auto">
+          <p class="text-xl sm:text-3xl font-bold text-white tracking-tight">
+            Upgrade Your Brand <span class="crimson-text-solid font-display tracking-wide text-2xl sm:text-4xl ml-1">WITH SANGEERTH</span>
+          </p>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-2">
+            Available for freelance &amp; part-time video editing, AI video ads, graphic design, and web/app creation in Dubai &amp; remote worldwide.
+          </p>
+
+          <!-- Direct Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+            <a href="https://wa.me/971505850736" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full shiny-red-btn text-white font-bold text-xs sm:text-sm transition-all">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>WhatsApp Me</span>
+            </a>
+            <a href="mailto:sangeerth.2k1@gmail.com"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full glass-panel text-white text-xs sm:text-sm font-medium hover:border-red-500 transition-all">
+              <i data-lucide="mail" class="w-4 h-4 text-red-400"></i>
+              <span>Email</span>
+            </a>
+            <a href="https://www.behance.net/sangeerthsangi2" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full glass-panel text-white text-xs sm:text-sm font-medium hover:border-red-500 transition-all">
+              <i data-lucide="briefcase" class="w-4 h-4 text-red-400"></i>
+              <span>Behance</span>
+            </a>
+            <a href="https://www.linkedin.com/in/sangeerth-pk-9a4928216/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full glass-panel text-white text-xs sm:text-sm font-medium hover:border-red-500 transition-all">
+              <i data-lucide="linkedin" class="w-4 h-4 text-red-400"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://instagram.com/aftercreationn" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full glass-panel text-white text-xs sm:text-sm font-medium hover:border-red-500 transition-all">
+              <i data-lucide="instagram" class="w-4 h-4 text-red-400"></i>
+              <span>@aftercreationn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-white/10 py-6 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+      <span>© 2026 Sangeerth P K — Video Editor, AI Creator &amp; Social Media Specialist</span>
+      <div class="flex items-center gap-4">
+        <a href="https://drive.google.com/file/d/1IMhZy8H7fl20pHq7s4p3oU2VPMgEkoV_/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition-colors">Resume PDF</a>
+        <a href="#top" class="hover:text-red-400 transition-colors">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL (Posters & AI Ads) -->
+  <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/92 backdrop-blur-md p-4">
+    <button type="button" id="closeImageModal" aria-label="Close preview"
+            class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-red-600 text-white flex items-center justify-center transition-all">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <div class="max-w-lg w-full flex flex-col items-center">
+      <img id="modalImg" src="" alt="Design Preview" class="max-h-[78vh] w-auto rounded-2xl border border-red-500/40 shadow-2xl" />
+      <div class="text-center mt-4">
+        <h4 id="modalImgTitle" class="text-lg font-bold text-white"></h4>
+        <p id="modalImgSub" class="text-xs text-zinc-400 mt-0.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO MODAL (Balanced Crisp Player with Sound) -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/94 backdrop-blur-md p-4">
+    <button type="button" id="closeVideoModal" aria-label="Close video player"
+            class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-red-600 text-white flex items-center justify-center transition-all z-10">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <div id="modalVideoShell" class="w-full max-w-[300px] flex flex-col items-center">
+      <div id="modalVideoFrame" class="w-full aspect-[9/16] max-h-[74vh] rounded-2xl overflow-hidden bg-black border border-red-500/45 shadow-2xl">
+        <video id="modalVideo" controls playsinline class="w-full h-full object-contain"></video>
+      </div>
+      <div class="text-center mt-3">
+        <h4 id="modalVideoTitle" class="text-base font-bold text-white"></h4>
+        <p id="modalVideoTag" class="text-xs text-red-400 mt-0.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== PORTFOLIO DATA =====
+    const DESIGNS = [
+      {
+        id: 're1',
+        category: 'realestate',
+        badge: 'Real Estate Concept',
+        title: 'Aurelia Residences — A New Vision',
+        subtitle: '5-Star Living • 60/40 Payment Plan • Prime Dubai',
+        src: 'assets/posters/re1.jpg'
+      },
+      {
+        id: 're2',
+        category: 'realestate',
+        badge: 'Real Estate Concept',
+        title: "Smart Investors Don't Wait",
+        subtitle: '10% Down Payment • 60/40 Plan • Dubai Real Estate ROI',
+        src: 'assets/posters/re2.jpg'
+      },
+      {
+        id: 'cad1',
+        category: 'ai-ads',
+        badge: 'Creative Beverage Ad',
+        title: 'Sprite — Obey The Chill',
+        subtitle: '3D Sliced Can Manipulation & High-Speed Splash Composite',
+        src: 'assets/ads/cad1.jpg'
+      },
+      {
+        id: 'cad2',
+        category: 'ai-ads',
+        badge: 'Creative Billboard Ad',
+        title: "We Don't Do Ordinary",
+        subtitle: '3D Torn-Wall Architectural Food Campaign',
+        src: 'assets/ads/cad2.jpg'
+      },
+      {
+        id: 'cad3',
+        category: 'ai-ads',
+        badge: 'Creative Social Concept',
+        title: '@aftercreationn — 3D Breakout',
+        subtitle: 'Out-of-Frame Instagram Profile & Cinema Camera Concept',
+        src: 'assets/ads/cad3.jpg'
+      },
+      {
+        id: 'cad4',
+        category: 'ai-ads',
+        badge: 'Creative Brand Ad',
+        title: 'Grab The Craving',
+        subtitle: 'Claw Machine Hero Burger Advertising Concept',
+        src: 'assets/ads/cad4.jpg'
+      },
+      {
+        id: 'cad5',
+        category: 'ai-ads',
+        badge: 'Creative Social Ad',
+        title: 'Burger Mood — Cheese Melt Breakout',
+        subtitle: 'Mixed-Media Instagram Post & Illustration Campaign',
+        src: 'assets/ads/cad5.jpg'
+      }
+    ];
+
+    const REELS = [
+      {
+        id: 'reel6',
+        title: 'NHD Interiors — 3D Floor Plan Reveal',
+        tag: 'AI Video • Interiors',
+        src: 'assets/videos/reel6.mp4'
+      },
+      {
+        id: 'reel1',
+        title: 'Emaar Quarter 3 Broker Awards',
+        tag: 'Event Highlight • Dubai',
+        src: 'assets/videos/reel1.mp4'
+      },
+      {
+        id: 'reel2',
+        title: 'Ford Mustang Cinematic Edit',
+        tag: 'Automotive • After Creation',
+        src: 'assets/videos/reel2.mp4'
+      },
+      {
+        id: 'reel3',
+        title: 'NHD Real Estate Exclusive Offers',
+        tag: 'Motion Graphics • Real Estate',
+        src: 'assets/videos/reel3.mp4'
+      },
+      {
+        id: 'reel4',
+        title: 'Festive Rangoli & Decor Reel',
+        tag: 'Color Grade & Rhythm Edit',
+        src: 'assets/videos/reel4.mp4'
+      },
+      {
+        id: 'reel5',
+        title: 'Parassini Temple Cinematic',
+        tag: 'Atmospheric Storytelling',
+        src: 'assets/videos/reel5.mp4'
+      }
+    ];
+
+    const COMMERCIALS = [
+      {
+        id: 'comm1',
+        title: 'BS MALL Plus — Canada Edition',
+        tag: 'AI Commercial Ad • Widescreen 16:9',
+        aspect: '16:9',
+        src: 'assets/videos/comm1.mp4'
+      }
+    ];
+
+    const INTRO_ROLES = [
+      'VIDEO EDITOR',
+      'SOCIAL MEDIA MANAGER',
+      'AI IMAGE & VIDEO CREATOR',
+      'VIDEOGRAPHER',
+      'CONTENT CREATOR',
+      'APP BUILDER & WEBSITE CREATOR'
+    ];
+
+    // ===== FULL-BLACK RED GLOW BALL + KINETIC ROLES INTRO ENGINE =====
+    let introTimers = [];
+
+    function clearIntroTimers() {
+      introTimers.forEach(t => clearTimeout(t));
+      introTimers = [];
+    }
+
+    function finishIntroImmediately() {
+      clearIntroTimers();
+      document.getElementById('introOverlay').classList.add('intro-done');
+      document.body.classList.remove('intro-locked');
+      document.getElementById('heroPortraitWrap').classList.add('popped');
+      document.getElementById('heroPortfolioWord').classList.add('shown');
+      document.querySelectorAll('.hero-detail-anim').forEach(el => el.classList.add('shown'));
+    }
+
+    function playIntroSequence() {
+      clearIntroTimers();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      const overlay = document.getElementById('introOverlay');
+      const ball = document.getElementById('glowBall');
+      const ripple = document.getElementById('ballRipple');
+      const welcomeWrap = document.getElementById('introWelcomeWrap');
+      const roleCounter = document.getElementById('introRoleCounter');
+      const roleText = document.getElementById('introRoleText');
+      const portrait = document.getElementById('heroPortraitWrap');
+      const portfolioWord = document.getElementById('heroPortfolioWord');
+      const details = document.querySelectorAll('.hero-detail-anim');
+
+      // Reset all states
+      document.body.classList.add('intro-locked');
+      overlay.classList.remove('intro-done');
+      ball.className = 'glow-ball';
+      ripple.className = 'ball-ripple';
+      welcomeWrap.className = 'intro-welcome-wrap';
+      roleCounter.classList.remove('show');
+      roleText.className = 'font-display intro-red-glow-text intro-role-text';
+      roleText.textContent = '';
+      portrait.classList.remove('popped');
+      portfolioWord.classList.remove('shown');
+      details.forEach(el => el.classList.remove('shown'));
+
+      // Force reflow so ball drop restarts cleanly
+      void ball.offsetWidth;
+
+      // Stage 1 (0.0s - 1.15s): Glowing red ball drops to center on pure black
+      ball.classList.add('phase-drop');
+
+      introTimers.push(setTimeout(() => {
+        ripple.classList.add('pulse');
+      }, 520));
+
+      // Ball flashes/dissolves into welcome motion text
+      introTimers.push(setTimeout(() => {
+        ball.classList.remove('phase-drop');
+        ball.classList.add('phase-flash');
+      }, 1050));
+
+      // Stage 2 (1.25s - 2.95s): HI, WELCOME TO SANGEERTH PORTFOLIO (red text on pure black)
+      introTimers.push(setTimeout(() => {
+        welcomeWrap.classList.add('show');
+      }, 1250));
+
+      introTimers.push(setTimeout(() => {
+        welcomeWrap.classList.remove('show');
+        welcomeWrap.classList.add('hide');
+      }, 2850));
+
+      // Stage 3 (3.25s onward): One-by-one kinetic role showcase
+      const roleStart = 3250;
+      const roleStep = 760;
+
+      introTimers.push(setTimeout(() => {
+        roleCounter.classList.add('show');
+      }, roleStart));
+
+      INTRO_ROLES.forEach((role, idx) => {
+        const tIn = roleStart + idx * roleStep;
+        const tOut = tIn + 540;
+
+        introTimers.push(setTimeout(() => {
+          roleCounter.textContent = `${String(idx + 1).padStart(2, '0')} / 0${INTRO_ROLES.length}`;
+          roleText.className = 'font-display intro-red-glow-text intro-role-text';
+          roleText.textContent = role;
+          void roleText.offsetWidth;
+          roleText.classList.add('in');
+        }, tIn));
+
+        introTimers.push(setTimeout(() => {
+          roleText.classList.remove('in');
+          roleText.classList.add('out');
+        }, tOut));
+      });
+
+      // Stage 4: Fade out black intro -> Portrait pops up slowly -> Details reveal slowly
+      const finishAt = roleStart + INTRO_ROLES.length * roleStep + 120;
+
+      introTimers.push(setTimeout(() => {
+        roleCounter.classList.remove('show');
+        overlay.classList.add('intro-done');
+        document.body.classList.remove('intro-locked');
+        portrait.classList.add('popped');
+      }, finishAt));
+
+      introTimers.push(setTimeout(() => {
+        portfolioWord.classList.add('shown');
+      }, finishAt + 600));
+
+      introTimers.push(setTimeout(() => {
+        details.forEach(el => el.classList.add('shown'));
+      }, finishAt + 1150));
+    }
+
+    // ===== 3D COVERFLOW CAROUSEL STATE =====
+    let currentFilter = 'all';
+    let activeIndex = 0;
+    let autoPlay = true;
+    let autoTimer = null;
+    let touchStartX = 0;
+
+    function getFilteredDesigns() {
+      if (currentFilter === 'all') return DESIGNS;
+      return DESIGNS.filter(item => item.category === currentFilter);
+    }
+
+    function renderCoverflow() {
+      const stage = document.getElementById('coverflowStage');
+      const dots = document.getElementById('coverflowDots');
+      const items = getFilteredDesigns();
+      if (!items.length) return;
+      if (activeIndex >= items.length) activeIndex = 0;
+
+      stage.innerHTML = '';
+      dots.innerHTML = '';
+
+      items.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'coverflow-card' + (idx === activeIndex ? ' is-active' : '');
+        card.innerHTML = `<img src="${item.src}" alt="${item.title}" loading="lazy" />`;
+
+        let offset = idx - activeIndex;
+        const half = Math.floor(items.length / 2);
+        if (offset > half) offset -= items.length;
+        if (offset < -half) offset += items.length;
+
+        const absOffset = Math.abs(offset);
+        if (absOffset > 2) {
+          card.style.opacity = '0';
+          card.style.pointerEvents = 'none';
+          card.style.transform = `translateX(${offset * 180}px) scale(0.65) translateZ(-260px)`;
+          card.style.zIndex = '1';
+        } else {
+          const translateX = offset * (window.innerWidth < 768 ? 155 : 235);
+          const rotateY = offset * -26;
+          const scale = idx === activeIndex ? 1.04 : (absOffset === 1 ? 0.84 : 0.7);
+          const translateZ = idx === activeIndex ? 60 : (absOffset === 1 ? -90 : -200);
+          card.style.opacity = idx === activeIndex ? '1' : (absOffset === 1 ? '0.78' : '0.42');
+          card.style.transform = `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+          card.style.zIndex = String(20 - absOffset * 5);
+        }
+
+        card.addEventListener('click', () => {
+          if (idx === activeIndex) {
+            openImageLightbox(item);
+          } else {
+            activeIndex = idx;
+            renderCoverflow();
+            resetAutoPlay();
+          }
+        });
+
+        stage.appendChild(card);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Go to ${item.title}`);
+        dot.className = 'h-1.5 rounded-full transition-all ' + (idx === activeIndex ? 'w-7 bg-red-500' : 'w-1.5 bg-zinc-700 hover:bg-zinc-500');
+        dot.addEventListener('click', () => {
+          activeIndex = idx;
+          renderCoverflow();
+          resetAutoPlay();
+        });
+        dots.appendChild(dot);
+      });
+
+      const active = items[activeIndex];
+      document.getElementById('activeDesignBadge').textContent = active.badge;
+      document.getElementById('activeDesignTitle').textContent = active.title;
+      document.getElementById('activeDesignSub').textContent = active.subtitle;
+    }
+
+    function stepCoverflow(dir) {
+      const items = getFilteredDesigns();
+      activeIndex = (activeIndex + dir + items.length) % items.length;
+      renderCoverflow();
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      if (!autoPlay) return;
+      autoTimer = setInterval(() => stepCoverflow(1), 3200);
+    }
+
+    function stopAutoPlay() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function resetAutoPlay() {
+      if (autoPlay) startAutoPlay();
+    }
+
+    // ===== RENDER REELS GRID =====
+    function renderReels() {
+      const grid = document.getElementById('reelsGrid');
+      grid.innerHTML = '';
+
+      REELS.forEach((reel) => {
+        const card = document.createElement('div');
+        card.className = 'reel-card group';
+        card.innerHTML = `
+          <video src="${reel.src}" autoplay loop muted playsinline preload="metadata"></video>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/88 via-black/10 to-transparent pointer-events-none"></div>
+          <button type="button" class="mute-btn absolute top-2.5 right-2.5 z-20 w-7 h-7 rounded-full bg-black/65 border border-white/15 backdrop-blur-md flex items-center justify-center text-white hover:border-red-500 hover:text-red-300 transition-all" aria-label="Toggle mute">
+            <i data-lucide="volume-x" class="w-3.5 h-3.5"></i>
+          </button>
+          <div class="absolute inset-x-0 bottom-0 p-3 z-10 flex items-end justify-between gap-2">
+            <div>
+              <span class="inline-block text-[9px] font-semibold uppercase tracking-wider text-red-400 mb-0.5">${reel.tag}</span>
+              <h3 class="text-xs font-bold text-white leading-snug">${reel.title}</h3>
+            </div>
+            <div class="w-7 h-7 shrink-0 rounded-full shiny-red-btn text-white flex items-center justify-center group-hover:scale-110 transition-transform">
+              <i data-lucide="play" class="w-3 h-3 fill-white ml-0.5"></i>
+            </div>
+          </div>
+        `;
+
+        const vid = card.querySelector('video');
+        const muteBtn = card.querySelector('.mute-btn');
+
+        muteBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          vid.muted = !vid.muted;
+          muteBtn.innerHTML = vid.muted
+            ? '<i data-lucide="volume-x" class="w-3.5 h-3.5"></i>'
+            : '<i data-lucide="volume-2" class="w-3.5 h-3.5 text-red-400"></i>';
+          if (window.lucide) window.lucide.createIcons();
+        });
+
+        card.addEventListener('click', () => openVideoModal(reel));
+        grid.appendChild(card);
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // ===== MODALS =====
+    function openImageLightbox(item) {
+      stopAutoPlay();
+      document.getElementById('modalImg').src = item.src;
+      document.getElementById('modalImgTitle').textContent = item.title;
+      document.getElementById('modalImgSub').textContent = item.subtitle;
+      const modal = document.getElementById('imageModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeImageLightbox() {
+      const modal = document.getElementById('imageModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      resetAutoPlay();
+    }
+
+    function renderCommercials() {
+      const grid = document.getElementById('commercialsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      COMMERCIALS.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'commercial-card group';
+        card.innerHTML = `
+          <video src="${item.src}" autoplay loop muted playsinline preload="metadata"></video>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent pointer-events-none"></div>
+          <button type="button" class="mute-btn absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/65 border border-white/15 backdrop-blur-md flex items-center justify-center text-white hover:border-red-500 hover:text-red-300 transition-all" aria-label="Toggle mute">
+            <i data-lucide="volume-x" class="w-3.5 h-3.5"></i>
+          </button>
+          <div class="absolute inset-x-0 bottom-0 p-3.5 z-10 flex items-end justify-between gap-2">
+            <div>
+              <span class="inline-block text-[9px] font-semibold uppercase tracking-wider text-red-400 mb-0.5">${item.tag}</span>
+              <h3 class="text-xs sm:text-sm font-bold text-white leading-snug">${item.title}</h3>
+            </div>
+            <div class="w-8 h-8 shrink-0 rounded-full shiny-red-btn text-white flex items-center justify-center group-hover:scale-110 transition-transform">
+              <i data-lucide="play" class="w-3.5 h-3.5 fill-white ml-0.5"></i>
+            </div>
+          </div>
+        `;
+
+        const vid = card.querySelector('video');
+        const muteBtn = card.querySelector('.mute-btn');
+        muteBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          vid.muted = !vid.muted;
+          muteBtn.innerHTML = vid.muted
+            ? '<i data-lucide="volume-x" class="w-3.5 h-3.5"></i>'
+            : '<i data-lucide="volume-2" class="w-3.5 h-3.5 text-red-400"></i>';
+          if (window.lucide) window.lucide.createIcons();
+        });
+
+        card.addEventListener('click', () => openVideoModal(item));
+        grid.appendChild(card);
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function openVideoModal(reel) {
+      stopAutoPlay();
+      const modal = document.getElementById('videoModal');
+      const vid = document.getElementById('modalVideo');
+      const shell = document.getElementById('modalVideoShell');
+      const frame = document.getElementById('modalVideoFrame');
+
+      if (reel.aspect === '16:9') {
+        shell.className = 'w-full max-w-[540px] flex flex-col items-center';
+        frame.className = 'w-full aspect-video max-h-[70vh] rounded-2xl overflow-hidden bg-black border border-red-500/45 shadow-2xl';
+      } else {
+        shell.className = 'w-full max-w-[300px] flex flex-col items-center';
+        frame.className = 'w-full aspect-[9/16] max-h-[74vh] rounded-2xl overflow-hidden bg-black border border-red-500/45 shadow-2xl';
+      }
+
+      vid.src = reel.src;
+      vid.muted = false;
+      document.getElementById('modalVideoTitle').textContent = reel.title;
+      document.getElementById('modalVideoTag').textContent = reel.tag;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      vid.play().catch(() => {});
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('videoModal');
+      const vid = document.getElementById('modalVideo');
+      vid.pause();
+      vid.src = '';
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      resetAutoPlay();
+    }
+
+    // ===== EVENT LISTENERS & INIT =====
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCoverflow();
+      renderReels();
+      renderCommercials();
+      startAutoPlay();
+      if (window.lucide) window.lucide.createIcons();
+
+      // Start full-black red glow ball & kinetic roles intro automatically
+      playIntroSequence();
+
+      document.getElementById('skipIntroBtn').addEventListener('click', finishIntroImmediately);
+      document.getElementById('replayIntroBtn').addEventListener('click', playIntroSequence);
+      const spotlightCard = document.getElementById('creatorSpotlightCard');
+      if (spotlightCard) {
+        spotlightCard.addEventListener('click', () => {
+          openImageLightbox({
+            src: 'assets/creator_spotlight.jpg',
+            title: 'Sangeerth P K — Video Editor & AI Creator',
+            subtitle: 'Premiere Pro • After Effects • Higgsfield AI • Google Flow • Dubai, UAE'
+          });
+        });
+      }
+
+      // Filter buttons
+      document.querySelectorAll('.design-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          activeIndex = 0;
+          document.querySelectorAll('.design-filter-btn').forEach(b => {
+            b.classList.remove('shiny-red-btn', 'text-white');
+            b.classList.add('text-zinc-300');
+          });
+          btn.classList.add('shiny-red-btn', 'text-white');
+          btn.classList.remove('text-zinc-300');
+          renderCoverflow();
+          resetAutoPlay();
+        });
+      });
+
+      document.getElementById('prevDesignBtn').addEventListener('click', () => { stepCoverflow(-1); resetAutoPlay(); });
+      document.getElementById('nextDesignBtn').addEventListener('click', () => { stepCoverflow(1); resetAutoPlay(); });
+      document.getElementById('openActiveLightboxBtn').addEventListener('click', () => {
+        const items = getFilteredDesigns();
+        if (items[activeIndex]) openImageLightbox(items[activeIndex]);
+      });
+
+      document.getElementById('toggleAutoBtn').addEventListener('click', () => {
+        autoPlay = !autoPlay;
+        document.getElementById('autoLabel').textContent = autoPlay ? 'Auto-Spin On' : 'Auto-Spin Off';
+        const btn = document.getElementById('toggleAutoBtn');
+        btn.querySelector('svg, i')?.remove();
+        const icon = document.createElement('i');
+        icon.setAttribute('data-lucide', autoPlay ? 'pause' : 'play');
+        icon.className = 'w-3.5 h-3.5';
+        btn.prepend(icon);
+        if (window.lucide) window.lucide.createIcons();
+        if (autoPlay) startAutoPlay(); else stopAutoPlay();
+      });
+
+      // Swipe support on coverflow
+      const stage = document.getElementById('coverflowStage');
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 40) {
+          stepCoverflow(diff < 0 ? 1 : -1);
+          resetAutoPlay();
+        }
+      }, { passive: true });
+
+      // Modal close events
+      document.getElementById('closeImageModal').addEventListener('click', closeImageLightbox);
+      document.getElementById('imageModal').addEventListener('click', (e) => {
+        if (e.target.id === 'imageModal') closeImageLightbox();
+      });
+      document.getElementById('closeVideoModal').addEventListener('click', closeVideoModal);
+      document.getElementById('videoModal').addEventListener('click', (e) => {
+        if (e.target.id === 'videoModal') closeVideoModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeImageLightbox();
+          closeVideoModal();
+        } else if (e.key === 'ArrowLeft') {
+          stepCoverflow(-1);
+          resetAutoPlay();
+        } else if (e.key === 'ArrowRight') {
+          stepCoverflow(1);
+          resetAutoPlay();
+        }
+      });
+
+      window.addEventListener('resize', renderCoverflow);
+
+      // Header scroll backdrop
+      const header = document.getElementById('mainHeader');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+          header.classList.add('bg-[#050304]/85', 'backdrop-blur-md', 'border-b', 'border-red-500/15');
+        } else {
+          header.classList.remove('bg-[#050304]/85', 'backdrop-blur-md', 'border-b', 'border-red-500/15');
+        }
+      }, { passive: true });
+
+      // Scroll reveal observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
